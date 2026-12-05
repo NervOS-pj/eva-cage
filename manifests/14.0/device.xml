@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NervOS device sources. The ROM manifest (NervOS-pj/magi, branch lilith) already carries
+     vendor/nerv and Settings; this adds the blossom-specific repos. -->
+<manifest>
+
+  <remote name="nervos" fetch="https://github.com/NervOS-pj" />
+  <remote name="Fiyuu" fetch="https://github.com/kitsunee02" />
+
+  <project name="android_device_xiaomi_blossom" path="device/xiaomi/blossom" remote="nervos" revision="lilith" />
+  <project name="proprietary_vendor_xiaomi_blossom" path="vendor/xiaomi/blossom" remote="nervos" revision="Udon_v2" />
+  <project name="android_hardware_mediatek" path="hardware/mediatek" remote="nervos" revision="fourteen" />
+  <project name="android_device_mediatek_sepolicy_vndr" path="device/mediatek/sepolicy_vndr" remote="nervos" revision="fourteen" />
+
+  <!-- Prebuilt kernel headers; own kernel fork can replace this later. -->
+  <project path="device/xiaomi/blossom-kernel" name="android_kernel_xiaomi_blossom" remote="Fiyuu" revision="stock">
+    <linkfile src="headers" dest="kernel/xiaomi/blossom" />
+  </project>
+
+</manifest>

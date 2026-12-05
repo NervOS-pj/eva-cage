@@ -1,0 +1,28 @@
+# Build flags, one KEY=VALUE per line, exported before lunch and the build.
+# [all] applies to every build; [vanilla] / [microg] / [gms] are added on top of it for the
+# "variant" you pick when starting the workflow. Later lines win; flavor beats [all].
+# A value you set in the workflow inputs (lunch_target, build_target) always wins over this file.
+# NervOS Android 14 (lunch release ap2a). microg/gms are not wired into vendor/nerv yet: only WITH_GMS is
+# passed for gms; vanilla is the supported variant.
+
+[all] applies to every build; [vanilla] / [microg] / [gms] are added on top of it for the
+# "variant" you pick when starting the workflow. Later lines win; flavor beats [all].
+# A value you set in the workflow inputs (lunch_target, build_target) always wins over this file.
+# Android 14 / PixelOS fourteen (lunch release ap2a). vendor/gms is always synced and built in by
+# PixelOS itself, so the three variants below are the same build.
+
+[all]
+BUILD_USERNAME=fiyuu
+BUILD_HOSTNAME=nerv-blossom-ci
+BUILD_TARGET=bacon
+TARGET_RELEASE=ap2a
+
+[vanilla]
+LUNCH_TARGET=nerv_blossom-ap2a-userdebug
+
+[microg]
+LUNCH_TARGET=nerv_blossom-ap2a-userdebug
+
+[gms]
+WITH_GMS=true
+LUNCH_TARGET=nerv_blossom-ap2a-userdebug
