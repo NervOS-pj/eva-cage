@@ -3,7 +3,8 @@
      vendor/nerv and Settings; this adds the blossom-specific repos. -->
 <manifest>
 
-  <remote name="nervos" fetch="https://github.com/NervOS-pj" />
+  <!-- remote "nervos" is already defined by the magi manifest (snippets/nerv.xml); defining it
+       again with different attributes makes repo fail. Every project below sets its revision. -->
   <remote name="Fiyuu" fetch="https://github.com/kitsunee02" />
 
   <project name="android_device_xiaomi_blossom" path="device/xiaomi/blossom" remote="nervos" revision="lilith" />
