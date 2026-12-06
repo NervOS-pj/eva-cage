@@ -30,7 +30,9 @@ ROM_VENDOR_DIR="vendor/nerv"                      # holds build/ and config/ (cl
 ROM_KEYS_REPO="https://github.com/kitsunee02/android_vendor_lineage-priv_keys"
 ROM_KEYS_DIR="vendor/lineage-priv/keys"
 # Extra exports as "KEY=value KEY2=value" (a caller's value wins), e.g. a build variant.
-ROM_EXPORTS=""
+# LINEAGE_BUILD: build/make only includes vendor/*/config/BoardConfigLineage.mk (kernel and Soong vars,
+# e.g. PATH_OVERRIDE_SOONG) when it is set; Lineage's `breakfast` sets it, a plain `lunch` does not.
+ROM_EXPORTS="LINEAGE_BUILD=blossom"
 # ===========================================================================
 
 export ROM_NAME ROM_ANDROID ROM_RELEASE_PREFIX ROM_ROOMSERVICE ROM_VENDOR_DIR ROM_KEYS_REPO ROM_KEYS_DIR
